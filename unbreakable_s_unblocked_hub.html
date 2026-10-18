@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unbreakable's Unblocked Hub | GoGuardian & Cisco Status</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                            accent: '#00ffcc',
+                            purple: '#a855f7',
+                        },
+                        darkbg: '#0b0f17',
+                        darkcard: '#131b2e',
+                        darkborder: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Phosphor Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080c14;
+            color: #f3f4f6;
+        }
+        /* Glassmorphism styling */
+        .glass-card {
+            background: rgba(19, 27, 46, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 204, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 255, 204, 0.1);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080c14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        .glow-accent {
+            box-shadow: 0 0 25px -5px rgba(0, 255, 204, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-black">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 border-b border-gray-800/80 bg-darkbg/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-cyan-400 flex items-center justify-center text-black font-extrabold text-xl shadow-lg shadow-brand-500/20">
+                    U
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
+                        Unbreakable's Hub
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20">v2.0 Live</span>
+                    </h1>
+                    <p class="text-xs text-gray-400">GoGuardian &amp; Cisco Filter Tracker</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Actions -->
+            <div class="flex items-center gap-3">
+                <button onclick="copyCurrentURL()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand-500/20 hover:bg-brand-500/30 text-brand-accent text-xs font-semibold border border-brand-500/40 transition">
+                    <i class="fa-regular fa-share-from-square"></i> Share Hub
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- Hero & Statistics Grid -->
+        <div class="mb-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Hero Description Box -->
+            <div class="md:col-span-4 glass-card p-6 rounded-2xl relative overflow-hidden bg-gradient-to-r from-darkcard via-darkcard to-emerald-950/20">
+                <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                            GoGuardian & Cisco Filter Status Hub
+                        </h2>
+                        <p class="text-gray-400 text-sm max-w-2xl leading-relaxed">
+                            Real-time bypass link status tracker. Fully filtered and tested for chromebook availability. Select categories, filter by status, or search domain aliases.
+                        </p>
+                    </div>
+                    <!-- Quick Stats Badges -->
+                    <div class="flex items-center gap-3 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
+                        <div class="px-4 py-3 rounded-xl bg-darkbg/80 border border-emerald-500/30 text-center min-w-[100px]">
+                            <div class="text-xs text-gray-400 font-medium">Working</div>
+                            <div id="stat-working" class="text-xl font-bold text-emerald-400">0</div>
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-darkbg/80 border border-amber-500/30 text-center min-w-[100px]">
+                            <div class="text-xs text-gray-400 font-medium">Might Work</div>
+                            <div id="stat-caution" class="text-xl font-bold text-amber-400">0</div>
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-darkbg/80 border border-blue-500/30 text-center min-w-[100px]">
+                            <div class="text-xs text-gray-400 font-medium">Total Links</div>
+                            <div id="stat-total" class="text-xl font-bold text-blue-400">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Controls Bar -->
+        <div class="space-y-4 mb-8">
+            <!-- Search Bar -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="searchInput" oninput="renderLinks()" placeholder="Search links, domains, categories, or keywords..." 
+                    class="w-full pl-11 pr-10 py-3.5 bg-darkcard/90 border border-gray-700/80 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition shadow-lg text-sm">
+                <button id="clearSearch" onclick="clearSearch()" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Categories & Status Filter Tabs -->
+            <div class="flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
+                <!-- Category Buttons -->
+                <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                    <button onclick="setCategory('all')" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-500 text-black border border-brand-500 transition">
+                        All Hubs
+                    </button>
+                    <button onclick="setCategory('hubs')" data-cat="hubs" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darkcard text-gray-300 hover:bg-gray-800 border border-gray-700/60 transition">
+                        <i class="fa-solid fa-link text-blue-400 mr-1"></i> External Hubs
+                    </button>
+                    <button onclick="setCategory('nocturne')" data-cat="nocturne" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darkcard text-gray-300 hover:bg-gray-800 border border-gray-700/60 transition">
+                        <i class="fa-solid fa-moon text-purple-400 mr-1"></i> Nocturne
+                    </button>
+                    <button onclick="setCategory('frogies')" data-cat="frogies" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darkcard text-gray-300 hover:bg-gray-800 border border-gray-700/60 transition">
+                        <i class="fa-solid fa-frog text-emerald-400 mr-1"></i> Frogie's Arcade
+                    </button>
+                    <button onclick="setCategory('velera')" data-cat="velera" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darkcard text-gray-300 hover:bg-gray-800 border border-gray-700/60 transition">
+                        <i class="fa-solid fa-bolt text-cyan-400 mr-1"></i> Velera
+                    </button>
+                </div>
+
+                <!-- Status Filters -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-darkcard/80 p-1 rounded-xl border border-gray-800">
+                    <button onclick="setStatus('all')" data-status="all" class="status-btn px-3 py-1 rounded-lg text-xs font-medium bg-gray-800 text-white transition">
+                        All Status
+                    </button>
+                    <button onclick="setStatus('working')" data-status="working" class="status-btn px-3 py-1 rounded-lg text-xs font-medium text-emerald-400 hover:bg-emerald-500/10 transition">
+                        <i class="fa-solid fa-circle-check mr-1 text-[10px]"></i> Working
+                    </button>
+                    <button onclick="setStatus('caution')" data-status="caution" class="status-btn px-3 py-1 rounded-lg text-xs font-medium text-amber-400 hover:bg-amber-500/10 transition">
+                        <i class="fa-solid fa-triangle-exclamation mr-1 text-[10px]"></i> Might Work
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Links Grid Container -->
+        <div id="linksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Dynamic Link Cards will render here -->
+        </div>
+
+        <!-- Empty Results Message -->
+        <div id="noResults" class="hidden text-center py-16 glass-card rounded-2xl my-8">
+            <i class="fa-solid fa-filter-circle-xmark text-4xl text-gray-600 mb-3"></i>
+            <h3 class="text-lg font-bold text-gray-300">No matching links found</h3>
+            <p class="text-sm text-gray-500 mt-1">Try adjusting your search terms or filter selection.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-brand-500/20 text-brand-accent rounded-lg text-xs font-semibold border border-brand-500/30 hover:bg-brand-500/30 transition">
+                Reset All Filters
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/80 bg-darkbg mt-12 py-6 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                &copy; Unbreakable's Unblocked Hub &bull; Updated GoGuardian Bypass Directory
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://pastes.io/XDndosla" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">Pastebin Backup</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-500 text-black font-semibold px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-xs">
+        <i class="fa-solid fa-circle-check text-sm"></i>
+        <span id="toastMsg">Copied to clipboard!</span>
+    </div>
+
+    <!-- Data & Script Logic -->
+    <script>
+        // Database of links structured with categories, statuses, and notes
+        const linkData = [
+            // LINKS TO OTHER HUBS
+            { url: "https://pastes.io/XDndosla", title: "Paste Hub", category: "hubs", status: "resource", note: "Pastebin Link Directory" },
+            { url: "https://docs.google.com/document/d/1DTzbqDJnQjweppKAMyIG-jiBpl9SB9NrNui-QfBygpo/edit?usp=sharing", title: "Google Doc Hub 1", category: "hubs", status: "resource", note: "Official Google Doc Backup" },
+            { url: "https://docs.google.com/document/d/19LWFNxIMrnfeoW7fBFUA0BVnmjB7pzVgGoie3aZ-oSo/edit?usp=sharing", title: "Google Doc Hub 2", category: "hubs", status: "resource", note: "Secondary Google Doc Backup" },
+            { url: "https://codeeditor.cloud/", title: "Code Editor Snippets", category: "hubs", status: "resource", note: "Code Snippets & Embeds" },
+            { url: "https://drive.google.com/file/d/0B7JErP8rXO4sOWMzNTdhNGUtNmNmOC00ZjUxLTliZmItZTMxMzVkYzI2NjZh/view?hl=en-US&resourcekey=0-_Ajk_aFmeVLxSlHcDjV2fQ", title: "Drive Resource", category: "hubs", status: "resource", note: "Drive Resource Link" },
+
+            // NOCTURNE - WORKING
+            { url: "https://work.eminescusm.ro/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working on Chromebook & Link Checker" },
+            { url: "https://work.raps.net.au/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://work.webinfinite.com/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://hba2335.adiwarna.id/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://h3206dd.wechchile.cl/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://whatthesigmund.govt.hu/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://edu.kchcs.org/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://family.touchgrassnow.org/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://no.alalalal.com/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://no.explomillacura.cl/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://no.maryadafoundation.org.np/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://no.truefruit.tw/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://no.altimiras-chile.cl/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://noo.altimiras-chile.cl/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://nuhuh.altimiras-chile.cl/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+            { url: "https://sixseven.altimiras-chile.cl/", title: "Nocturne", category: "nocturne", status: "working", note: "Verified working" },
+
+            // NOCTURNE - MIGHT WORK
+            { url: "https://work.casaskrater.cl/", title: "Nocturne", category: "nocturne", status: "caution", note: "Shows blocked on Noc Link Checker" },
+            { url: "https://work.grilli.cl/", title: "Nocturne", category: "nocturne", status: "caution", note: "Shows blocked on Noc Link Checker" },
+            { url: "https://hf4dabb.toprank21.com/", title: "Nocturne", category: "nocturne", status: "caution", note: "Uncertain status" },
+            { url: "https://no.koyevi.net/", title: "Nocturne", category: "nocturne", status: "caution", note: "Uncertain status" },
+            { url: "https://67.altimiras-chile.cl/", title: "Nocturne", category: "nocturne", status: "caution", note: "Uncertain status" },
+
+            // FROGIE'S ARCADE / NOWGG.FUN - WORKING
+            { url: "https://esign.kuag.org/", title: "Frogie's Arcade", category: "frogies", status: "working", note: "Verified working on Chromebook" },
+            { url: "https://health.keycommres.org/", title: "Frogie's Arcade", category: "frogies", status: "working", note: "Verified working" },
+            { url: "https://xn--68ja2bjb6b6c1ea6n6586bf9xa0k0e3pze.xyz/", title: "Frogie's Arcade", category: "frogies", status: "working", note: "Verified working" },
+            { 
+                url: "https://7ull5tln.mttaborpreschool.org", 
+                title: "Frogie's Arcade", 
+                category: "frogies", 
+                status: "working", 
+                note: "Requires Credentials",
+                creds: { user: "user_20b5c3", pass: "0197a647" }
+            },
+
+            // FROGIE'S ARCADE - MIGHT WORK
+            { url: "https://ally.nickys.love/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://nick.allys.love/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://frogiesarcade.xyz/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Probably blocked" },
+            { url: "https://bit.frog.ac/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://frog.hpsschools.org/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://parkviewpylusd.org/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://denisonisd.org/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://gloverschool.org/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://backshots.ero.is/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://phi.bz/", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+            { url: "https://shark.inputgate.com", title: "Frogie's Arcade", category: "frogies", status: "caution", note: "Check filter state" },
+
+            // VELERA - WORKING
+            { url: "https://onlinecensorshipsucks.bumbleshrimp.com", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://maxverstapen.cobos.mx/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://suiiiverstappen.cascadesterling.com/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://vlr.wwwhomdepotcomsurvey.cfd/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://jockey.overcookedchicken.org/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://cdn.mathermatters.org/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-fun-6623.learningacademy.buzz/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-1134.logans.projectbyod.com/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-8029.lllogan.website/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-3462.logans.projectbyod.com/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-2935.lllogan.website/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-8250.logans.projectbyod.com/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-6415.lllogan.website/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-2156.logans.projectbyod.com/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-5126.lllogan.website/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+            { url: "https://student-5709.logans.projectbyod.com/", title: "Velera", category: "velera", status: "working", note: "Verified working" },
+
+            // VELERA - MIGHT WORK
+            { url: "https://science.bronchi.online/", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "https://vlr.blitzlearning.space/", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "https://science-213811.yyuyy.com", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "https://science-22211.xubi.org", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "http://math-341221.mysynology.net", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "http://freeonlinelearning.freeddns.org", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "http://history-543121.1cooldns.com", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "http://college-education.kozow.com", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "http://bray.roxa.org", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "https://student-7796.basalt.site/", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "http://diana.cavendish-lol.govt.hu/", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "https://edu.shawneeeducationalfoundation.org/", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" },
+            { url: "https://edu.myeducationnews2.org/", title: "Velera", category: "velera", status: "caution", note: "Uncertain status" }
+        ];
+
+        // Global State Filters
+        let currentCategory = 'all';
+        let currentStatus = 'all';
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            renderLinks();
+        });
+
+        // Compute and display metrics counters
+        function updateStats() {
+            const working = linkData.filter(l => l.status === 'working').length;
+            const caution = linkData.filter(l => l.status === 'caution').length;
+            const total = linkData.length;
+
+            document.getElementById('stat-working').textContent = working;
+            document.getElementById('stat-caution').textContent = caution;
+            document.getElementById('stat-total').textContent = total;
+        }
+
+        // Category Selection
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('#categoryFilters .cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-500 text-black border border-brand-500 transition shadow-md shadow-brand-500/20";
+                } else {
+                    btn.className = "cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darkcard text-gray-300 hover:bg-gray-800 border border-gray-700/60 transition";
+                }
+            });
+            renderLinks();
+        }
+
+        // Status Selection
+        function setStatus(status) {
+            currentStatus = status;
+            document.querySelectorAll('.status-btn').forEach(btn => {
+                if (btn.dataset.status === status) {
+                    btn.classList.add('bg-gray-800', 'text-white', 'shadow');
+                } else {
+                    btn.classList.remove('bg-gray-800', 'text-white', 'shadow');
+                }
+            });
+            renderLinks();
+        }
+
+        // Search Input Handling
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            renderLinks();
+        }
+
+        // Render Cards Matrix
+        function renderLinks() {
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+            document.getElementById('clearSearch').classList.toggle('hidden', searchVal === '');
+
+            const container = document.getElementById('linksGrid');
+            const noResults = document.getElementById('noResults');
+            container.innerHTML = '';
+
+            const filtered = linkData.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchesStatus = currentStatus === 'all' || item.status === currentStatus;
+                const matchesSearch = searchVal === '' || 
+                    item.title.toLowerCase().includes(searchVal) || 
+                    item.url.toLowerCase().includes(searchVal) ||
+                    item.category.toLowerCase().includes(searchVal) ||
+                    item.note.toLowerCase().includes(searchVal);
+
+                return matchesCategory && matchesStatus && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const card = createCardElement(item);
+                container.appendChild(card);
+            });
+        }
+
+        // Generate DOM Card Component
+        function createCardElement(item) {
+            const card = document.createElement('div');
+            card.className = "glass-card rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 group";
+
+            // Status Badge Formatting
+            let badgeHTML = '';
+            if (item.status === 'working') {
+                badgeHTML = `<span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Working
+                            </span>`;
+            } else if (item.status === 'caution') {
+                badgeHTML = `<span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[11px] font-semibold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Might Work
+                            </span>`;
+            } else {
+                badgeHTML = `<span class="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-[11px] font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-bookmark text-[10px]"></i> Resource
+                            </span>`;
+            }
+
+            // Category Icon Badge
+            let categoryIcon = 'fa-globe';
+            if (item.category === 'nocturne') categoryIcon = 'fa-moon';
+            if (item.category === 'frogies') categoryIcon = 'fa-frog';
+            if (item.category === 'velera') categoryIcon = 'fa-bolt';
+            if (item.category === 'hubs') categoryIcon = 'fa-folder';
+
+            // Clean domain name for display
+            let cleanDomain = item.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+            // Credentials box for special links
+            let credsHTML = '';
+            if (item.creds) {
+                credsHTML = `
+                    <div class="mt-3 p-2.5 rounded-xl bg-darkbg border border-brand-500/30 text-xs space-y-1.5">
+                        <div class="flex items-center justify-between text-gray-400 font-mono">
+                            <span>User: <strong class="text-white">${item.creds.user}</strong></span>
+                            <span>Pass: <strong class="text-white">${item.creds.pass}</strong></span>
+                        </div>
+                        <button onclick="copyCredentials('${item.creds.user}', '${item.creds.pass}')" class="w-full py-1 bg-brand-500/10 hover:bg-brand-500/20 text-brand-accent rounded border border-brand-500/30 font-medium transition text-[11px]">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy Login Credentials
+                        </button>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div>
+                    <!-- Card Top Header -->
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        ${badgeHTML}
+                        <span class="text-[10px] text-gray-500 font-mono uppercase tracking-wider flex items-center gap-1">
+                            <i class="fa-solid ${categoryIcon}"></i> ${item.category}
+                        </span>
+                    </div>
+
+                    <!-- Title & Domain -->
+                    <h4 class="font-bold text-white text-base group-hover:text-brand-accent transition line-clamp-1 mb-1">
+                        ${item.title}
+                    </h4>
+                    <p class="text-xs text-gray-400 font-mono truncate mb-2" title="${item.url}">
+                        ${cleanDomain}
+                    </p>
+
+                    <!-- Notes -->
+                    <p class="text-xs text-gray-400 leading-snug line-clamp-2">
+                        ${item.note}
+                    </p>
+
+                    ${credsHTML}
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 pt-3 border-t border-gray-800/80 flex items-center gap-2">
+                    <button onclick="copyToClipboard('${item.url}')" class="flex-1 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-xs font-semibold border border-white/5 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Copy Link
+                    </button>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-lg bg-brand-500 hover:bg-brand-400 text-black text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                        Open Site <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Reset All Filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            setCategory('all');
+            setStatus('all');
+        }
+
+        // Clipboard Copy Helper with Toast Notification
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text);
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            showToast('Link copied to clipboard!');
+        }
+
+        // Copy Login Credentials Special Helper
+        function copyCredentials(user, pass) {
+            const formatted = `Username: ${user} | Password: ${pass}`;
+            copyToClipboard(formatted);
+            showToast('Credentials copied to clipboard!');
+        }
+
+        // Share current page link
+        function copyCurrentURL() {
+            copyToClipboard(window.location.href);
+            showToast('Hub link copied to clipboard!');
+        }
+
+        // Toast Trigger
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
